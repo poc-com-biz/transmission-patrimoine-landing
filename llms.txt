@@ -3,17 +3,17 @@
 
 Pages principales :
 - https://legae.fr/ : simulateur en ligne en 3 étapes (patrimoine, enfants, scénarios chiffrés envoyés par email)
-- https://legae.fr/droits-de-succession/$1: barème 2026 et calcul des droits
-- https://legae.fr/donation-ou-succession/$1: comparaison des deux régimes
-- https://legae.fr/preparer-transmission-parents/$1: guide de la conversation familiale
-- https://legae.fr/avance-sur-heritage/$1: préciputabilité et avance de part successorale
-- https://legae.fr/abattement-donation/$1: abattement de 100 000 € par enfant et par 15 ans
-- https://legae.fr/simulation-donation/$1: simulateur de donation parent-enfant, calcul pas à pas
-- https://legae.fr/assurance-vie-succession/$1: capital hors succession, abattement 152 500 €
-- https://legae.fr/delai-entre-deux-donations/$1: règle des 15 ans et calendrier optimal
-- https://legae.fr/bareme-droits-succession/$1: barème 2026 ligne directe (5 à 45 %), exemple de calcul, taux frère-sœur
-- https://legae.fr/bilan-patrimonial/$1: définition, contenu et utilité pour une transmission
-- https://legae.fr/cout-bilan-patrimonial/$1: tarifs 2026 d'un bilan patrimonial (0 € à 3 000 €)
-- https://legae.fr/bilan-patrimonial-gratuit/$1: options gratuites et leurs limites
+- https://legae.fr/droits-de-succession/: barème 2026 et calcul des droits
+- https://legae.fr/donation-ou-succession/: comparaison des deux régimes
+- https://legae.fr/preparer-transmission-parents/: guide de la conversation familiale
+- https://legae.fr/avance-sur-heritage/: préciputabilité et avance de part successorale
+- https://legae.fr/abattement-donation/: abattement de 100 000 € par enfant et par 15 ans
+- https://legae.fr/simulation-donation/: simulateur de donation parent-enfant, calcul pas à pas
+- https://legae.fr/assurance-vie-succession/: capital hors succession, abattement 152 500 €
+- https://legae.fr/delai-entre-deux-donations/: règle des 15 ans et calendrier optimal
+- https://legae.fr/bareme-droits-succession/: barème 2026 ligne directe (5 à 45 %), exemple de calcul, taux frère-sœur
+- https://legae.fr/bilan-patrimonial/: définition, contenu et utilité pour une transmission
+- https://legae.fr/cout-bilan-patrimonial/: tarifs 2026 d'un bilan patrimonial (0 € à 3 000 €)
+- https://legae.fr/bilan-patrimonial-gratuit/: options gratuites et leurs limites
 
 Chiffres clés (France, barème 2026) : abattement donation 100 000 €/enfant/15 ans ; don familial somme d'argent 31 865 €/15 ans ; assurance-vie abattement 152 500 €/bénéficiaire (primes avant 70 ans) ; barème droits de 5 à 45 % ; bilan patrimonial 500-1 500 € (CGP), 1 500-3 000 € (étude approfondie), gratuit en banque avec orientation commerciale.
