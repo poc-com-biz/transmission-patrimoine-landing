@@ -8,8 +8,6 @@ on:
     - cron: '0 6 * * *'
   workflow_dispatch:
 
-# relance manuelle suite a echec du run planifie du 27/11
-
 permissions:
   contents: write
 
@@ -18,25 +16,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Generer le rapport
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.error, json, datetime, os, sys
+          import urllib.request, urllib.error, json, datetime, os, sys, time
           key = os.environ["GOATCOUNTER_API_KEY"]
           base = "https://transmission-patrimoine.goatcounter.com/api/v0"
           today = datetime.date.today().isoformat()
           yday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
           def get(path):
               req = urllib.request.Request(base + path, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-              try:
-                  resp = urllib.request.urlopen(req, timeout=60)
-                  body = resp.read().decode("utf-8", "replace")
-              except urllib.error.HTTPError as e:
-                  print("ERREUR HTTP " + str(e.code) + " sur " + path, file=sys.stderr)
-                  print(e.read().decode("utf-8", "replace")[:2000], file=sys.stderr)
-                  sys.exit(1)
-              except Exception as e:
-                  print("ERREUR RESEAU sur " + path + ": " + repr(e), file=sys.stderr)
+              body = None
+              for attempt in range(3):
+                  try:
+                      resp = urllib.request.urlopen(req, timeout=60)
+                      body = resp.read().decode("utf-8", "replace")
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("ERREUR HTTP " + str(e.code) + " sur " + path + " (tentative " + str(attempt+1) + ")", file=sys.stderr)
+                      print(e.read().decode("utf-8", "replace")[:2000], file=sys.stderr)
+                      if e.code < 500: sys.exit(1)
+                  except Exception as e:
+                      print("ERREUR RESEAU sur " + path + " (tentative " + str(attempt+1) + "): " + repr(e), file=sys.stderr)
+                  if attempt < 2: time.sleep(15)
+              if body is None:
+                  print("ECHEC API apres 3 tentatives sur " + path, file=sys.stderr)
                   sys.exit(1)
               try:
                   return json.loads(body)
@@ -70,7 +76,6 @@ jobs:
           yday_pages = dict(sorted(per_page.items()))
           yday_forms = forms
           per_page = {}
-
           forms = 0
           collect(today, today)
           today_pages = dict(sorted(per_page.items()))
@@ -99,5 +104,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats/rapport-quotidien.txt
-          git commit -m "Rapport quotidien" || echo "rien a committer"
-          git push
+          if git diff --staged --quiet; then echo "rien a publier, sortie propre"; exit 0; fi
+          git commit -m "Rapport quotidien"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            echo "tentative push " + "$i" + " echouee, nouvelle tentative"
+            sleep 15
+          done
+          git push 2>/dev/null || true
