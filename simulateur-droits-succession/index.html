@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur de droits de succession 2026 : calcul en ligne gratuit</title>
+<meta name="description" content="Simulateur de droits de succession 2026 gratuit et sans inscription : calcul par héritier, tranche par tranche (art. 777 CGI), abattement de 100 000 € (art. 779 CGI), rappel des donations (art. 784 CGI). Méthodologie vérifiable.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment calculer les droits de succession 2026 ?","acceptedAnswer":{"@type":"Answer","text":"Trois étapes (art. 777 et 779 du Code général des impôts) : répartir l'actif net entre les héritiers, déduire l'abattement de 100 000 € par enfant (art. 779 CGI), puis appliquer le barème progressif de 5 % à 45 % en ligne directe (art. 777 CGI) sur la part taxable de chaque héritier. Exemple vérifié : une succession de 600 000 € à deux enfants génère 76 388 € de droits, soit 12,7 % du patrimoine transmis."}},{"@type":"Question","name":"Quel est l'abattement sur les droits de succession ?","acceptedAnswer":{"@type":"Answer","text":"100 000 € par enfant et par parent, tous les 15 ans (art. 779 CGI). Il se reconstitue intégralement au terme de ce délai (art. 784 CGI pour le rappel des donations). Le conjoint marié et le partenaire de PACS sont totalement exonérés (art. 796-0 bis CGI). Frère ou sœur : 15 932 €, puis barème de 35 % et 45 %. Personne handicapée : 159 325 € cumulables (art. 779 II CGI)."}},{"@type":"Question","name":"Les donations déjà reçues réduisent-elles l'abattement ?","acceptedAnswer":{"@type":"Answer","text":"Oui : toute donation reçue du défunt dans les 15 années précédant le décès est rappelée (art. 784 CGI). Elle réduit l'abattement de 100 000 € disponible, et si elle le dépasse, sa part déjà taxée occupe les tranches basses du barème. Passé 15 ans, la donation ne compte plus et l'abattement est reconstitué."}},{"@type":"Question","name":"Ce simulateur est-il fiable ?","acceptedAnswer":{"@type":"Answer","text":"Il applique le barème officiel 2026 de l'article 777 du CGI et l'abattement de l'article 779, avec un calcul tranche par tranche affiché. Il a été vérifié contre le simulateur officiel de service-public.fr sur les cas types usuels. Hypothèses simplifiées annoncées : régime de communauté réduite aux acquêts si conjoint coché, assurance-vie exclue (régime distinct, art. 990 I CGI). Pour une liquidation officielle, utilisez le simulateur de service-public.fr ou consultez un notaire."}}]}
+</script>
+<link rel="canonical" href="https://legae.fr/simulateur-droits-succession/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+.sim-card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:22px;margin:18px 0}
+.sim-card label{display:block;margin:14px 0 4px;font-weight:600;font-size:15px}
+.sim-card input[type=number]{width:100%;max-width:280px;padding:9px 12px;border:1px solid #c9d2df;border-radius:6px;font-size:16px}
+.sim-hint{font-size:13px;color:#5b677a;margin-top:4px}
+.sim-res{background:#f4f7fb;border-radius:10px;padding:20px;margin-top:18px}
+.sim-res table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.sim-res td,.sim-res th{padding:6px 8px;border-bottom:1px solid #e3e8ef;text-align:left}
+.big{font-size:26px;font-weight:700;color:var(--ink)}
+.ref{font-size:13px;color:#5b677a}
+.ref b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Transmettre<span>Clair</span></div>
+<div><a href="../">Accueil</a> &nbsp; <a href="../droits-de-succession/">Droits de succession</a> &nbsp; <a href="../donation-ou-succession/">Donation ou succession</a> &nbsp; <a href="../preparer-transmission-parents/">Préparer la transmission</a> &nbsp; <a href="../bilan-patrimonial/">Bilan patrimonial</a> &nbsp; <a href="../cout-bilan-patrimonial/">Coût d'un bilan</a> &nbsp; <a href="../bilan-patrimonial-gratuit/">Bilan gratuit</a> &nbsp; <a href="../conseil-patrimonial-independant/">Indépendance</a> &nbsp; <a href="../abattement-donation/">Abattement</a> &nbsp; <a href="../simulation-donation/">Simulation donation</a> &nbsp; <a href="../assurance-vie-succession/">Assurance-vie</a></div>
+</nav></div></header><section class="hero"><div class="wrap"><h1>Simulateur de droits de succession 2026</h1>
+<p class="sub">Calcul gratuit et sans inscription, par héritier, tranche par tranche. Barème officiel de l'art. 777 du CGI, abattement de 100 000 € par enfant (art. 779 CGI), rappel des donations des 15 dernières années (art. 784 CGI). Méthodologie complète affichée sous le résultat.</p>
+<a class="cta" href="#simulateur">Faire ma simulation</a></div></section>
+<section><div class="wrap">
+<div class="sim-card" id="simulateur">
+<h2>Votre succession</h2>
+<label for="pat">Patrimoine net de la succession (€)</label>
+<input type="number" id="pat" value="600000" min="0" step="1000">
+<p class="sim-hint">Valeur des biens après déduction des dettes et des frais funéraires dans la limite de 1 500 € (art. 775 CGI). Assurance-vie exclue : régime fiscal distinct (art. 990 I CGI).</p>
+<label for="conj">Conjoint marié ou partenaire de PACS survivant</label>
+<input type="checkbox" id="conj">
+<p class="sim-hint">Le conjoint et le partenaire de PACS sont totalement exonérés de droits (art. 796-0 bis CGI). Hypothèse retenue : communauté réduite aux acquêts, la moitié du patrimoine lui revient avant répartition entre les enfants.</p>
+<label for="enf">Nombre d'enfants</label>
+<input type="number" id="enf" value="2" min="1" max="10" step="1">
+<label for="don">Donations reçues du défunt par enfant depuis moins de 15 ans (€, optionnel)</label>
+<input type="number" id="don" value="0" min="0" step="1000">
+<p class="sim-hint">Ces donations sont rappelées : elles réduisent l'abattement de 100 000 €, et au-delà occupent les tranches basses du barème (art. 784 CGI). Passé 15 ans, elles ne comptent plus.</p>
+<div class="sim-res" id="res"></div>
+</div>
+<h2>Comment ce calcul est fait</h2>
+<p>Le simulateur applique la règle de l'article 777 du Code général des impôts, barème progressif par tranches sur la part nette taxable de chaque héritier après abattement (art. 779 CGI) et rappel des donations (art. 784 CGI). Barème ligne directe 2026 : 5 % jusqu'à 8 072 €, 10 % jusqu'à 12 109 €, 15 % jusqu'à 15 932 €, 20 % jusqu'à 552 324 €, 30 % jusqu'à 902 838 €, 40 % jusqu'à 1 805 677 €, 45 % au-delà. Les seuils sont gelés depuis 2011.</p>
+<p><strong>Ce résultat a été vérifié</strong> contre le simulateur officiel de <a href="https://www.service-public.gouv.fr/simulateur/calcul/droits-succession">service-public.fr</a> sur les cas types usuels (dont 600 000 € à 2 enfants = 76 388 € de droits, taux effectif 12,7 %). Estimation indicative, ne constitue ni un conseil juridique ni un conseil fiscal. Cas non couverts : testament, donation entre époux, assurance-vie, familles recomposées, personnes handicapées (abattement de 159 325 €, art. 779 II CGI), frères et sœurs (15 932 € puis 35 et 45 %, art. 777 CGI).</p>
+<h2>Pourquoi ce simulateur est différent</h2>
+<p>La plupart des simulateurs gratuits s'arrêtent au chiffre, ou vous orientent vers un conseiller partenaire. Celui-ci affiche la méthodologie, cite chaque article appliqué, et vous laisse vérifier. Legae ne touche aucune commission et n'a aucun CGP partenaire : le calcul ne défend aucun produit. L'étape suivante, c'est un dossier qui compare donation, assurance-vie et succession pour votre famille, remis en langage clair.</p>
+<h2>Aller plus loin</h2><ul><li><a href="../bareme-droits-succession/">Barème 2026 des droits de succession</a></li><li><a href="../simulation-donation/">Simulateur de donation</a></li><li><a href="../abattement-donation/">Abattement de 100 000 € et règle des 15 ans</a></li><li><a href="../droits-de-succession/">Comprendre les droits de succession</a></li><li><a href="../conseil-patrimonial-independant/">Notre indépendance</a></li></ul>
+</div></section><section><div class="wrap"><h2>Du chiffre au dossier complet</h2><p>Le simulateur donne le coût de la succession si elle arrivait aujourd'hui. Le dossier Legae chiffre les alternatives : donner maintenant pour utiliser l'abattement, démembrer, ou mobiliser l'assurance-vie (abattement de 152 500 € par bénéficiaire, art. 990 I CGI). Répondez au questionnaire (2 minutes), nous cadrons les scénarios de votre famille.</p><p><a class="cta" href="../#acces-lead">Préparer le dossier de mes parents</a></p></div></section>
+<footer><div class="wrap"><a href="../">TransmettreClair</a> — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
+<script>
+(function(){
+var B=[[8072,0.05],[12109,0.10],[15932,0.15],[552324,0.20],[902838,0.30],[1805677,0.40],[Infinity,0.45]];
+function fmt(n){return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.round(n))+' €';}
+function droits(taxable){
+var total=0,prev=0,rows=[];
+for(var i=0;i<B.length;i++){
+if(taxable<=prev)break;
+var hi=Math.min(taxable,B[i][0]);
+var m=hi-prev, t=m*B[i][1];
+if(m>0){rows.push([prev,hi,B[i][1],t]);total+=t;}
+prev=B[i][0];
+}
+return {total:total,rows:rows};
+}
+function calc(){
+var pat=Math.max(0,parseFloat(document.getElementById('pat').value)||0);
+var conj=document.getElementById('conj').checked;
+var n=Math.max(1,Math.min(10,parseInt(document.getElementById('enf').value)||1));
+var don=Math.max(0,parseFloat(document.getElementById('don').value)||0);
+var auxEnf=conj?pat/2:pat;
+var part=auxEnf/n;
+var ab=Math.max(0,100000-don);
+var taxable=Math.max(0,part-ab);
+var d=droits(taxable);
+var h='<p class="big">'+fmt(d.total*n)+' de droits au total</p>';
+h+='<p>'+(conj?'Le conjoint survivant est exonéré (art. 796-0 bis CGI) et reçoit '+fmt(pat/2)+' (hypothèse communauté réduite aux acquêts). ':'')+'Chaque enfant reçoit '+fmt(part)+' avant droits.</p>';
+h+='<p>Abattement par enfant : <b>'+fmt(ab)+'</b> (art. 779 CGI'+(don>0?', réduit par les donations rappelées, art. 784 CGI':'')+') · Part taxable par enfant : <b>'+fmt(taxable)+'</b></p>';
+h+='<h3 style="margin:14px 0 4px">Détail du calcul pour chaque enfant (art. 777 CGI)</h3><table><tr><th>Tranche</th><th>Taux</th><th>Droits</th></tr>';
+for(var i=0;i<d.rows.length;i++){var r=d.rows[i];h+='<tr><td>'+fmt(r[0])+' à '+fmt(r[1])+'</td><td>'+(r[2]*100)+' %</td><td>'+fmt(r[3])+'</td></tr>';}
+h+='<tr><td colspan="2"><b>Droits par enfant</b></td><td><b>'+fmt(d.total)+'</b></td></tr></table>';
+h+='<p>Net reçu par enfant : <b>'+fmt(part-d.total)+'</b> · Taux effectif global : <b>'+((d.total*n/Math.max(pat,1))*100).toFixed(1)+' %</b></p>';
+if(conj){h+='<p class="ref">Total transmis : '+fmt(pat)+' (conjoint '+fmt(pat/2)+' exonéré + enfants '+fmt(auxEnf)+' moins '+fmt(d.total*n)+' de droits).</p>';}
+if(don<100000){h+='<p class="ref">Comparaison : avec un abattement intact, vos parents peuvent donner <b>'+fmt(100000-don)+'</b> par enfant aujourd\'hui sans droits (art. 777 et 779 CGI), et l\'abattement se reconstituera 15 ans après (art. 784 CGI).</p>';}
+document.getElementById('res').innerHTML=h;
+}
+['pat','conj','enf','don'].forEach(function(id){
+var e=document.getElementById(id);
+e.addEventListener('input',calc);e.addEventListener('change',calc);
+});
+calc();
+})();
+</script>
+</body>
+</html>

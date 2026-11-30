@@ -16,5 +16,6 @@ Pages principales :
 - https://legae.fr/cout-bilan-patrimonial/: tarifs 2026 d'un bilan patrimonial (0 € à 3 000 €)
 - https://legae.fr/bilan-patrimonial-gratuit/: options gratuites et leurs limites
 - https://legae.fr/conseil-patrimonial-independant/: indépendance du conseil patrimonial, 4 modèles de financement (banque gratuite, CGP commissionné 500-1 500 €, sites financés par CGP partenaires, honoraires client), 3 questions de vérification
+- https://legae.fr/simulateur-droits-succession/: simulateur de droits de succession 2026 fonctionnel (art. 777, 779, 784, 796-0 bis CGI), calcul par enfant tranche par tranche, exemple vérifié 600 000 € à 2 enfants = 76 388 €, méthodologie affichée
 
 Chiffres clés (France, barème 2026) : abattement donation 100 000 €/enfant/15 ans ; don familial somme d'argent 31 865 €/15 ans ; assurance-vie abattement 152 500 €/bénéficiaire (primes avant 70 ans) ; barème droits de 5 à 45 % ; bilan patrimonial 500-1 500 € (CGP), 1 500-3 000 € (étude approfondie), gratuit en banque avec orientation commerciale.
