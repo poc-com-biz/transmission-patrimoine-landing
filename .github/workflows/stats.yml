@@ -29,20 +29,28 @@ jobs:
           def get(path):
               req = urllib.request.Request(base + path, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
               body = None
-              for attempt in range(3):
+              for attempt in range(4):
+                  wait = 15
                   try:
                       resp = urllib.request.urlopen(req, timeout=60)
                       body = resp.read().decode("utf-8", "replace")
                       break
                   except urllib.error.HTTPError as e:
-                      print("ERREUR HTTP " + str(e.code) + " sur " + path + " (tentative " + str(attempt+1) + ")", file=sys.stderr)
+                      code = e.code
+                      print("ERREUR HTTP " + str(code) + " sur " + path + " (tentative " + str(attempt+1) + ")", file=sys.stderr)
                       print(e.read().decode("utf-8", "replace")[:2000], file=sys.stderr)
-                      if e.code < 500: sys.exit(1)
+                      if code in (408, 429):
+                          wait = 60 * (attempt + 1)
+                      elif code < 500:
+                          sys.exit(1)
+                      else:
+                          wait = 15
                   except Exception as e:
                       print("ERREUR RESEAU sur " + path + " (tentative " + str(attempt+1) + "): " + repr(e), file=sys.stderr)
-                  if attempt < 2: time.sleep(15)
+                      wait = 15
+                  if attempt < 3: time.sleep(wait)
               if body is None:
-                  print("ECHEC API apres 3 tentatives sur " + path, file=sys.stderr)
+                  print("ECHEC API apres 4 tentatives sur " + path, file=sys.stderr)
                   sys.exit(1)
               try:
                   return json.loads(body)
