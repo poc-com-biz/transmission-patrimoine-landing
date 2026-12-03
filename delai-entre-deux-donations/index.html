@@ -30,6 +30,22 @@
 <li>Deux donations le même jour (par le couple) : un seul délai commun, les deux abattements parentaux se renouvellent ensemble.</li>
 </ul>
 <p>Un couple parental de longévité moyenne peut ainsi réaliser deux à trois vagues de donations sur une vie, ce qui multiplie la transmission nette par deux ou trois.</p>
+<h2>Calculer la date de renouvellement de votre abattement</h2>
+<p>Le délai de 15 ans part de la date d'enregistrement de la donation, et non de sa signature. Saisissez cette date :</p>
+<p><input type="date" id="date-donation"> <button class="cta" onclick="calculerDelai()">Calculer</button></p>
+<p id="resultat-delai" style="font-weight:600;"></p>
+<p>Exemple : une donation enregistrée le 12 mars 2020 donne un abattement renouvelable à partir du 13 mars 2035.</p>
+<script>
+function calculerDelai(){
+  var v=document.getElementById('date-donation').value;
+  var out=document.getElementById('resultat-delai');
+  if(!v){out.textContent='Choisissez une date.';return;}
+  var p=v.split('-');
+  var d=new Date(parseInt(p[0],10)+15,parseInt(p[1],10)-1,parseInt(p[2],10),12,0,0);
+  d.setDate(d.getDate()+1);
+  out.textContent='Abattement de 100 000 € par parent renouvelable à partir du '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'.';
+}
+</script>
 <h2>Après 15 ans : remise à zéro</h2>
 <p>Le même enfant peut recevoir à nouveau 100 000 € par parent sans droit.</p>
 <h2>Le rappel à la succession</h2>
