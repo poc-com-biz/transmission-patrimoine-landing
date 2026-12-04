@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation d'un bien immobilier : droits, frais de notaire et calcul 2026</title>
+<meta name="description" content="Donation immobilière : droits selon le lien de parenté, émoluments du notaire (barème art. A444-67), contribution de sécurité immobilière, calcul en ligne du coût total.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quels droits pour une donation de bien immobilier à son enfant ?","acceptedAnswer":{"@type":"Answer","text":"Les droits se calculent comme pour toute donation : abattement de 100 000 € par parent et par enfant, puis barème progressif de 5 à 45 % (art. 777 du CGI). Un bien de 300 000 € donné par un seul parent à un enfant génère 38 194 € de droits."}},
+{"@type":"Question","name":"Combien coûte le notaire pour une donation immobilière ?","acceptedAnswer":{"@type":"Answer","text":"Les émoluments suivent le barème réglementé de l'art. A444-67 du Code de commerce (tranches de 4,837 % à 0,725 % HT), majorés de TVA 20 %. S'y ajoutent la contribution de sécurité immobilière de 0,10 % de la valeur et une taxe fixe de 25 €, plus les débours."}},
+{"@type":"Question","name":"Peut-on donner un bien immobilier en nue-propriété ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le donateur garde l'usufruit et l'enfant reçoit la nue-propriété, taxée sur une valeur réduite selon l'âge du donateur (barème de l'art. 669 du CGI : la nue-propriété vaut 30 % à 70 ans). Les droits et les émoluments sont calculés sur cette seule valeur."}},
+{"@type":"Question","name":"Faut-il un notaire pour une donation immobilière ?","acceptedAnswer":{"@type":"Answer","text":"Oui, obligatoirement : un acte notarié est exigé pour tout bien immobilier. C'est le notaire qui déclare la donation à l'administration fiscale dans le mois de l'acte."}},
+{"@type":"Question","name":"Comment réduire le coût d'une donation immobilière ?","acceptedAnswer":{"@type":"Answer","text":"Donner tôt (les abattements se renouvellent tous les 15 ans), donner en nue-propriété, répartir entre plusieurs enfants pour multiplier les abattements de 100 000 €, et éviter la revente rapide qui déclencherait des plus-values."}}
+]}
+</script>
+<link rel="canonical" href="https://legae.fr/donation-bien-immobilier/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Legae</div>
+<div><a href="../">Accueil</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<h1>Donation d'un bien immobilier : le coût complet, calculé</h1>
+<p class="sub">Droits de donation + émoluments du notaire + contribution de sécurité immobilière : le vrai prix d'une donation immobilière en 2026.</p>
+<a class="cta" href="../#acces-lead">Simuler ma transmission</a>
+</div></section>
+<section><div class="wrap">
+<h2>Trois postes de frais bien distincts</h2>
+<ul>
+<li><strong>Les droits de donation</strong> : calculés sur la valeur du bien après abattement, selon le lien de parenté (art. 777 et 779 du CGI). C'est de loin le poste le plus lourd.</li>
+<li><strong>Les émoluments du notaire</strong> : barème réglementé par tranches (art. A444-67 du Code de commerce) : 4,837 % jusqu'à 6 100 €, 2,009 % de 6 100 à 15 250 €, 1,043 % de 15 250 à 52 490 €, 0,725 % au-delà, HT, plus TVA 20 %.</li>
+<li><strong>La contribution de sécurité immobilière</strong> : 0,10 % de la valeur du bien, plus une taxe fixe de 25 €, et les débours (cadastre, formalités).</li>
+</ul>
+<h2>Exemple complet : un appartement de 300 000 € donné à un enfant</h2>
+<p>Abattement de 100 000 €, part taxable 200 000 € : droits de 38 194 € (barème ligne directe, tranche à 20 %). Émoluments du notaire : environ 3 336 € HT soit 4 003 € TTC. Contribution de sécurité immobilière : 300 €. Total : environ 42 500 €, dont 90 % de droits fiscaux.</p>
+<h2>Calculer le coût de votre donation immobilière</h2>
+<p><label>Valeur du bien (€) <input type="number" id="di-valeur" value="300000" min="0"></label></p>
+<p><label>Lien de parenté
+<select id="di-lien">
+<option value="enfant">Enfant (abattement 100 000 €, barème 5-45 %)</option>
+<option value="frere">Frère ou sœur éligible (abattement 15 932 €, 35/45 %)</option>
+<option value="neveu">Neveu ou nièce (abattement 7 967 €, 55 %)</option>
+<option value="tiers">Tiers (abattement 1 594 €, 55/60 %)</option>
+</select></label></p>
+<p><button class="cta" onclick="calculerDI()">Calculer</button></p>
+<p id="di-resultat" style="font-weight:600;"></p>
+<script>
+function droitsLigneDirecte(t){
+  var tr = [[8072,0.05,0],[12109,0.10,403.5],[15932,0.15,1008],[552324,0.20,1806],[902838,0.30,57093],[1805677,0.40,147722],[Infinity,0.45,238048]];
+  var d = 0;
+  for (var i=0;i<tr.length;i++){ if (t<=tr[i][0]){ d = t*tr[i][1]-tr[i][2]; break; } }
+  return Math.max(0,d);
+}
+function emoluments(v){
+  var tr = [[6100,0.04837],[15250,0.02009],[52490,0.01043],[Infinity,0.00725]];
+  var e = 0, prev = 0;
+  for (var i=0;i<tr.length;i++){
+    var bornes = tr[i][0], taux = tr[i][1];
+    if (v > prev){ e += (Math.min(v,bornes)-prev)*taux; prev = bornes; }
+  }
+  return e;
+}
+function calculerDI(){
+  var v = parseFloat(document.getElementById('di-valeur').value) || 0;
+  var lien = document.getElementById('di-lien').value;
+  var out = document.getElementById('di-resultat');
+  if (v <= 0) { out.textContent = 'Saisissez une valeur.'; return; }
+  var ab = 100000, droits = 0, nom = 'enfant';
+  if (lien === 'enfant'){ droits = droitsLigneDirecte(Math.max(0,v-100000)); }
+  else if (lien === 'frere'){ var t1 = Math.max(0,v-15932); droits = t1>24430 ? (t1-24430)*0.45+24430*0.35 : t1*0.35; ab = 15932; nom = 'frère ou sœur'; }
+  else if (lien === 'neveu'){ droits = Math.max(0,v-7967)*0.55; ab = 7967; nom = 'neveu/nièce'; }
+  else { var t2 = Math.max(0,v-1594); droits = t2>24430 ? (t2-24430)*0.60+24430*0.55 : t2*0.55; ab = 1594; nom = 'tiers'; }
+  var emo = emoluments(v) * 1.20;
+  var csi = v * 0.001 + 25;
+  var total = droits + emo + csi;
+  out.textContent = 'Donation à un ' + nom + ' : droits ' + Math.round(droits).toLocaleString('fr-FR') + ' € + émoluments notaire ' + Math.round(emo).toLocaleString('fr-FR') + ' € TTC + CSI ' + Math.round(csi).toLocaleString('fr-FR') + ' € = environ ' + Math.round(total).toLocaleString('fr-FR') + ' €.';
+}
+</script>
+<h2>La variante la plus efficace : la nue-propriété</h2>
+<p>Donner seulement la nue-propriété divise la valeur taxable selon l'âge du donateur (art. 669 du CGI) : à 71 ans, la nue-propriété ne vaut que 30 % du bien. Un appartement de 300 000 € est alors taxé sur 90 000 €, et souvent sous l'abattement : zéro droit. Le parent conserve l'usage et les loyers.</p>
+<div class="note">La valeur retenue est celle du marché au jour de la donation, justifiable par le notaire. Une surévaluation expose à un redressement, une sous-évaluation aussi.</div>
+<h2>Aller plus loin</h2><ul><li><a href="../donation-usufruit/">Donation avec réserve d'usufruit</a></li><li><a href="../simulation-donation/">Simuler une donation parent-enfant</a></li><li><a href="../bareme-droits-succession/">Le barème des droits de succession 2026</a></li><li><a href="../donation-partage/">La donation-partage</a></li><li><a href="../">Simuler l'ensemble de la transmission</a></li></ul>
+</div></section>
+<section><div class="wrap"><p><a class="cta" href="../#acces-lead">Tester la simulation de transmission</a></p></div></section>
+<footer><div class="wrap">Legae — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
+</body>
+</html>

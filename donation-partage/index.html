@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation-partage : avantages, coût et simulation 2026</title>
+<meta name="description" content="Donation-partage : répartir son patrimoine entre ses enfants du vivant des parents, droit de partage de 2,5 %, clause d'empolement, avantages et calcul.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Qu'est-ce qu'une donation-partage ?","acceptedAnswer":{"@type":"Answer","text":"Une donation qui répartit tout ou partie du patrimoine entre ses enfants du vivant des parents, avec leur consentement. Elle fige la répartition et évite les conflits au décès, contrairement à une donation simple qui peut être réintégrée à la masse à partager."}},
+{"@type":"Question","name":"Combien coûte une donation-partage ?","acceptedAnswer":{"@type":"Answer","text":"Les droits de donation habituels (abattement de 100 000 € par enfant et par parent, barème 5-45 %) selon les valeurs attribuées. Le droit de partage de 2,5 % (art. 746 du CGI) n'est pas dû au moment de la donation-partage : il est reporté au règlement de la succession, sur la seule part de l'actif recueillie par les enfants."}},
+{"@type":"Question","name":"Que faire si un enfant reçoit plus que les autres ?","acceptedAnswer":{"@type":"Answer","text":"On peut prévoir une soulte (paiement compensatoire du cohéritier lésé) ou une clause d'empolement, qui oblige l'enfant surdonné à rapporter la différence en valeur au jour du décès. La clause d'attribution préalable est une autre option."}},
+{"@type":"Question","name":"La donation-partage est-elle irrévocable ?","acceptedAnswer":{"@type":"Answer","text":"Oui pour la part donnée : elle ne peut pas être remise en cause au décès, sauf revocation pour ingratitude ou survenance d'enfant. C'est précisément sa valeur : la répartition est définitive et connue de tous."}},
+{"@type":"Question","name":"Qui doit participer à une donation-partage transmissive ?","acceptedAnswer":{"@type":"Answer","text":"Tous les enfants vivants ou représentés doivent y participer, à peine de nullité. La donation-partage transmissive (loi de 2006) permet même d'inclure les petits-enfants représentant un enfant prédécédé."}}
+]}
+</script>
+<link rel="canonical" href="https://legae.fr/donation-partage/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Legae</div>
+<div><a href="../">Accueil</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<h1>Donation-partage : transmettre sans conflit, du vivant des parents</h1>
+<p class="sub">La donation qui fixe la répartition une fois pour toutes : droit de partage de 2,5 %, clause d'empolement, âmes sensibles apaisées.</p>
+<a class="cta" href="../#acces-lead">Simuler ma transmission</a>
+</div></section>
+<section><div class="wrap">
+<h2>Pourquoi la donation-partage plutôt que la donation simple</h2>
+<p>Une donation simple ne fige rien : au décès, tout se réintègre dans la masse à partager et les donations antérieures sont rapportées, ce qui rouvre les débats. La donation-partage, elle, répartit les biens avec le consentement de tous les enfants : chacun repart avec un lot définitif. C'est l'outil anti-conflit de la transmission.</p>
+<h2>Le coût : les droits habituels, pas plus</h2>
+<ul>
+<li>Droits de donation classiques : abattement de 100 000 € par enfant et par parent, barème de 5 à 45 % sur les valeurs attribuées.</li>
+<li>Émoluments du notaire et contribution de sécurité immobilière pour les biens immobiliers.</li>
+<li>Droit de partage de 2,5 % (art. 746 du CGI) : reporté au règlement de la succession, pas payé au moment de la donation-partage.</li>
+</ul>
+<h2>Ce qu'il faut décider avant de signer</h2>
+<ul>
+<li><strong>Attribution égalitaire en valeur</strong> ou inégale (avec soulte ou clause d'empolement).</li>
+<li><strong>Les lots</strong> : qui reçoit la maison, qui reçoit les titres, qui reçoit du liquide.</li>
+<li><strong>La clause d'empolement</strong> : si un enfant reçoit plus, il rapportera la différence en valeur au jour du décès.</li>
+<li><strong>L'usufruit</strong> : les parents peuvent garder l'usufruit des biens partagés.</li>
+</ul>
+<h2>Simuler le droit de partage de votre succession</h2>
+<p><label>Actif net successoral estimé (€) <input type="number" id="dp-actif" value="400000" min="0"></label></p>
+<p><button class="cta" onclick="calculerDP()">Calculer</button></p>
+<p id="dp-resultat" style="font-weight:600;"></p>
+<script>
+function calculerDP(){
+  var a = parseFloat(document.getElementById('dp-actif').value) || 0;
+  var out = document.getElementById('dp-resultat');
+  if (a <= 0) { out.textContent = 'Saisissez un montant.'; return; }
+  out.textContent = 'Droit de partage de 2,5 % au règlement de la succession : environ ' + Math.round(a*0.025).toLocaleString('fr-FR') + ' € (art. 746 CGI), payables par les enfants au moment du partage, en plus des droits de succession éventuels.';
+}
+</script>
+<h2>Exemple : 600 000 €, deux enfants, une maison et un portefeuille</h2>
+<p>Maison de 400 000 € à l'aîné, portefeuille de 200 000 € au cadet, usufruit réservé aux parents. Chaque lot passe sous l'abattement de 100 000 € par parent : zéro droit au moment de la donation-partage. Au décès, les enfants complètent la pleine propriété sans nouvelle taxation sur la réunion, et le droit de partage de 2,5 % ne porte que sur l'actif restant.</p>
+<div class="note">La donation-partage se prépare chiffres en main : chaque lot doit être valorisé justement, sinon la paix retrouvée se paie en contentieux.</div>
+<h2>Aller plus loin</h2><ul><li><a href="../donation-bien-immobilier/">Donation d'un bien immobilier</a></li><li><a href="../donation-usufruit/">Donation avec réserve d'usufruit</a></li><li><a href="../donation-ou-succession/">Donation ou succession</a></li><li><a href="../preparer-transmission-parents/">Préparer la conversation familiale</a></li><li><a href="../">Simuler l'ensemble de la transmission</a></li></ul>
+</div></section>
+<section><div class="wrap"><p><a class="cta" href="../#acces-lead">Tester la simulation de transmission</a></p></div></section>
+<footer><div class="wrap">Legae — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
+</body>
+</html>

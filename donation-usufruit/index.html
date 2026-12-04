@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation avec réserve d'usufruit : barème 669 et calcul des droits 2026</title>
+<meta name="description" content="Donation en nue-propriété avec réserve d'usufruit : barème de l'article 669 du CGI selon l'âge, calcul des droits économisés, pièges à connaître (IFI, revente).">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment se calcule la valeur de la nue-propriété donnée ?","acceptedAnswer":{"@type":"Answer","text":"Le barème fiscal de l'art. 669 du CGI fixe la valeur de l'usufruit selon l'âge de l'usufruitier : 90 % avant 21 ans, 80 % de 21 à 30 ans, 70 % de 31 à 40 ans, 60 % de 41 à 50 ans, 50 % de 51 à 60 ans, 40 % de 61 à 70 ans, 30 % de 71 à 80 ans, 20 % de 81 à 90 ans, 10 % au-delà. La nue-propriété vaut le complément."}},
+{"@type":"Question","name":"Combien économise une donation avec réserve d'usufruit ?","acceptedAnswer":{"@type":"Answer","text":"Un bien de 300 000 € donné à 72 ans en nue-propriété est taxé sur 90 000 € (30 %), en général sous l'abattement de 100 000 € : zéro droit, contre 38 194 € en pleine propriété. L'économie porte aussi sur les émoluments du notaire, assis sur la seule nue-propriété."}},
+{"@type":"Question","name":"Qui paie l'IFI sur un bien démembré ?","acceptedAnswer":{"@type":"Answer","text":"L'usufruitier. Tant que le parent conserve l'usufruit, il reste redevable de l'impôt sur la fortune immobilière sur la valeur en pleine propriété du bien."}},
+{"@type":"Question","name":"Que devient l'usufruit au décès de l'usufruitier ?","acceptedAnswer":{"@type":"Answer","text":"L'usufruit s'éteint et le nu-propriétaire retrouve la pleine propriété sans droits de mutation à payer : la réunion de l'usufruit et de la nue-propriété est exonérée entre les deux."}},
+{"@type":"Question","name":"Quel âge pour donner en nue-propriété ?","acceptedAnswer":{"@type":"Answer","text":"Le barème rend la donation moins coûteuse quand le donateur vieillit (nue-propriété de 30 % à 71 ans, 20 % à 81 ans), mais plus le don est tardif, moins la transmission est utile et plus le risque de rappel fiscal de 15 ans se rapproche du décès. Donner entre 65 et 75 ans est souvent le bon compromis."}}
+]}
+</script>
+<link rel="canonical" href="https://legae.fr/donation-usufruit/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Legae</div>
+<div><a href="../">Accueil</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<h1>Donation avec réserve d'usufruit : calculer les droits sur la seule nue-propriété</h1>
+<p class="sub">Le parent garde l'usage et les loyers, l'enfant reçoit la nue-propriété : droits divisés, transmission déjà actée.</p>
+<a class="cta" href="../#acces-lead">Simuler ma transmission</a>
+</div></section>
+<section><div class="wrap">
+<h2>Le mécanisme</h2>
+<p>Le bien est démembré : l'usufruit (usage, habitation, loyers) reste au donateur, la nue-propriété est transmise au donataire. Fiscalement, on ne taxe que la valeur de la nue-propriété, fixée par le barème de l'article 669 du CGI selon l'âge de l'usufruitier au jour de la donation.</p>
+<h2>Le barème 669 par âge</h2>
+<ul>
+<li>Moins de 21 ans : usufruit 90 %, nue-propriété 10 %.</li>
+<li>21 à 30 ans : usufruit 80 %, nue-propriété 20 %.</li>
+<li>31 à 40 ans : usufruit 70 %, nue-propriété 30 %.</li>
+<li>41 à 50 ans : usufruit 60 %, nue-propriété 40 %.</li>
+<li>51 à 60 ans : usufruit 50 %, nue-propriété 50 %.</li>
+<li>61 à 70 ans : usufruit 40 %, nue-propriété 60 %.</li>
+<li>71 à 80 ans : usufruit 30 %, nue-propriété 70 %.</li>
+<li>81 à 90 ans : usufruit 20 %, nue-propriété 80 %.</li>
+<li>Plus de 90 ans : usufruit 10 %, nue-propriété 90 %.</li>
+</ul>
+<h2>Calculer les droits de votre donation en nue-propriété</h2>
+<p><label>Valeur du bien en pleine propriété (€) <input type="number" id="np-valeur" value="300000" min="0"></label> &nbsp; <label>Âge du donateur <input type="number" id="np-age" value="72" min="1" max="120"></label></p>
+<p><button class="cta" onclick="calculerNP()">Calculer</button></p>
+<p id="np-resultat" style="font-weight:600;"></p>
+<script>
+function calculerNP(){
+  var v = parseFloat(document.getElementById('np-valeur').value) || 0;
+  var age = parseInt(document.getElementById('np-age').value,10) || 0;
+  var out = document.getElementById('np-resultat');
+  if (v <= 0 || age <= 0) { out.textContent = 'Saisissez la valeur et l’âge.'; return; }
+  var usu = age < 21 ? 90 : age < 31 ? 80 : age < 41 ? 70 : age < 51 ? 60 : age < 61 ? 50 : age < 71 ? 40 : age < 81 ? 30 : age < 91 ? 20 : 10;
+  var npPct = 100 - usu;
+  var np = v * npPct / 100;
+  var t = Math.max(0, np - 100000);
+  var droits = 0;
+  var tr = [[8072,0.05,0],[12109,0.10,403.5],[15932,0.15,1008],[552324,0.20,1806],[902838,0.30,57093],[1805677,0.40,147722],[Infinity,0.45,238048]];
+  for (var i=0;i<tr.length;i++){ if (t<=tr[i][0]){ droits = t*tr[i][1]-tr[i][2]; break; } }
+  droits = Math.max(0, droits);
+  var s = 'Nue-propriété transmise : ' + npPct + ' % de la valeur = ' + Math.round(np).toLocaleString('fr-FR') + ' €. ';
+  s += droits > 0 ? 'Droits estimés (enfant, abattement 100 000 €) : ' + Math.round(droits).toLocaleString('fr-FR') + ' €.' : 'Zéro droit (sous l’abattement de 100 000 €).';
+  out.textContent = s;
+}
+</script>
+<h2>Les points de vigilance</h2>
+<ul>
+<li>Le nu-propriétaire ne peut ni vendre ni hypothéquer sans l'accord de l'usufruitier.</li>
+<li>L'usufruitier reste redevable de l'IFI sur la valeur en pleine propriété.</li>
+<li>La donation reste soumise au rappel fiscal de 15 ans si le donateur décède avant.</li>
+<li>Au décès de l'usufruitier, la pleine propriété se réunit sans nouvelle taxation.</li>
+</ul>
+<div class="note">La donation en nue-propriété est presque toujours le premier geste d'une transmission immobilière : c'est celui qui maximise l'abattement de 100 000 €.</div>
+<h2>Aller plus loin</h2><ul><li><a href="../donation-bien-immobilier/">Donation d'un bien immobilier : le coût complet</a></li><li><a href="../abattement-donation/">L'abattement de 100 000 €</a></li><li><a href="../delai-entre-deux-donations/">La règle des 15 ans</a></li><li><a href="../assurance-vie-succession/">Assurance-vie et succession</a></li><li><a href="../">Simuler l'ensemble de la transmission</a></li></ul>
+</div></section>
+<section><div class="wrap"><p><a class="cta" href="../#acces-lead">Tester la simulation de transmission</a></p></div></section>
+<footer><div class="wrap">Legae — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
+</body>
+</html>

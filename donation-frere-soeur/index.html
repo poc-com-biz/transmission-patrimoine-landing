@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation à un frère ou une sœur : droits, abattement et calcul 2026</title>
+<meta name="description" content="Donation entre frères et sœurs : abattement de 15 932 €, barème 35 et 45 %, conditions à respecter, calcul en ligne et stratégie pour réduire les droits.">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quel est l'abattement pour une donation entre frères et sœurs ?","acceptedAnswer":{"@type":"Answer","text":"15 932 € par bénéficiaire et par période de 15 ans (art. 779 IV du CGI), à condition que le donataire soit célibataire, veuf ou divorcé et âgé de plus de 18 ans au jour de la donation. Sinon, l'abattement tombe à 1 594 €."}},
+{"@type":"Question","name":"Combien de droits pour une donation à un frère ou une sœur ?","acceptedAnswer":{"@type":"Answer","text":"Après l'abattement de 15 932 €, la part taxable subit 35 % jusqu'à 24 430 € puis 45 % au-delà (art. 777 du CGI). Exemple : 50 000 € donnés à une sœur éligible = 15 932 € exonérés puis 34 068 € taxables, soit 12 731 € de droits."}},
+{"@type":"Question","name":"Quelles conditions pour l'abattement de 15 932 € ?","acceptedAnswer":{"@type":"Answer","text":"Le donateur et le donataire doivent être frères et sœurs (germains, consanguins ou utérins) et le donataire doit être célibataire, veuf ou divorcé, âgé de plus de 18 ans (ou mineur émancipé) au jour de la donation."}},
+{"@type":"Question","name":"Comment réduire les droits d'une donation entre frères et sœurs ?","acceptedAnswer":{"@type":"Answer","text":"Fractionner la donation pour étaler sur plusieurs périodes de 15 ans, cumuler avec le don familial de somme d'argent (31 865 € si le donateur a moins de 80 ans), ou donner la nue-propriété seulement, valorisée selon l'âge du donateur."}},
+{"@type":"Question","name":"Et pour un neveu ou une nièce ?","acceptedAnswer":{"@type":"Answer","text":"Abattement de 7 967 € et taux unique de 55 % sur la part taxable. C'est pourquoi une donation indirecte aux frères et sœurs reste souvent moins chère qu'une donation directe aux neveux."}}
+]}
+</script>
+<link rel="canonical" href="https://legae.fr/donation-frere-soeur/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Legae</div>
+<div><a href="../">Accueil</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<h1>Donation à un frère ou une sœur : calcul des droits</h1>
+<p class="sub">15 932 € d'abattement, puis 35 ou 45 % de droits : le régime spécial entre siblings expliqué et calculé.</p>
+<a class="cta" href="../#acces-lead">Simuler ma transmission</a>
+</div></section>
+<section><div class="wrap">
+<h2>Le régime de faveur entre frères et sœurs</h2>
+<p>Une donation entre frères et sœurs est lourdement taxée par défaut (jusqu'à 45 %). Le Code général des impôts prévoit toutefois un régime de faveur (art. 779 IV) : un abattement de 15 932 € par bénéficiaire et par période de 15 ans, si le donataire est célibataire, veuf ou divorcé et âgé de plus de 18 ans au jour de la donation. Entre germains, consanguins ou utérins, le régime est identique.</p>
+<h2>Le barème après abattement</h2>
+<ul>
+<li>Part taxable jusqu'à 24 430 € : 35 %.</li>
+<li>Au-delà de 24 430 € : 45 % (art. 777 du CGI).</li>
+<li>Conditions de l'abattement non remplies : abattement de droit commun de 1 594 €, même barème 35/45 %.</li>
+</ul>
+<p>Exemple : 50 000 € donnés à une sœur célibataire de 40 ans. Abattement de 15 932 €, part taxable 34 068 € : 24 430 € à 35 % (8 550,50 €) plus 9 638 € à 45 % (4 337,10 €), soit 12 887,60 € de droits.</p>
+<h2>Calculer les droits de votre donation</h2>
+<p><label>Montant donné (€) <input type="number" id="fs-montant" value="50000" min="0"></label></p>
+<p><label><input type="radio" name="fs-cond" value="oui" checked> Frère ou sœur célibataire, veuf ou divorcé, plus de 18 ans</label><br>
+<label><input type="radio" name="fs-cond" value="non"> Autre situation (abattement de 1 594 €)</label></p>
+<p><button class="cta" onclick="calculerFS()">Calculer</button></p>
+<p id="fs-resultat" style="font-weight:600;"></p>
+<script>
+function calculerFS(){
+  var m = parseFloat(document.getElementById('fs-montant').value) || 0;
+  var ab = document.querySelector('input[name="fs-cond"]:checked').value === 'oui' ? 15932 : 1594;
+  var out = document.getElementById('fs-resultat');
+  if (m <= 0) { out.textContent = 'Saisissez un montant.'; return; }
+  var t = Math.max(0, m - ab);
+  var droits = 0;
+  if (t > 24430) { droits = (t - 24430) * 0.45 + 24430 * 0.35; }
+  else { droits = t * 0.35; }
+  if (droits === 0) { out.textContent = 'Zéro droit : le montant reste sous l’abattement de ' + ab.toLocaleString('fr-FR') + ' €.'; }
+  else { out.textContent = 'Droits estimés : ' + Math.round(droits).toLocaleString('fr-FR') + ' € (abattement ' + ab.toLocaleString('fr-FR') + ' €, barème 35/45 %).'; }
+}
+</script>
+<h2>Trois leviers pour payer moins</h2>
+<ul>
+<li>Le don familial de somme d'argent : 31 865 € supplémentaires exonérés si le donateur a moins de 80 ans et le donataire plus de 18 ans (art. 790 G du CGI), cumulable avec l'abattement de 15 932 €.</li>
+<li>La donation en nue-propriété : seule une fraction de la valeur est taxée, selon l'âge du donateur (barème de l'art. 669 du CGI).</li>
+<li>L'étalement sur 15 ans : renouveler l'abattement de 15 932 € à chaque période.</li>
+</ul>
+<div class="note">Entre frères et sœurs, l'abattement est 6 fois plus petit qu'entre parents et enfants : chaque euro au-delà compte double. Un scénario combiné (don familial, nue-propriété, étalement) peut diviser la note par deux.</div>
+<h2>Aller plus loin</h2><ul><li><a href="../donation-bien-immobilier/">Donation d'un bien immobilier</a></li><li><a href="../abattement-donation/">L'abattement de 100 000 € parent-enfant</a></li><li><a href="../simulation-donation/">Simuler une donation parent-enfant</a></li><li><a href="../delai-entre-deux-donations/">La règle des 15 ans</a></li><li><a href="../">Simuler l'ensemble de la transmission</a></li></ul>
+</div></section>
+<section><div class="wrap"><p><a class="cta" href="../#acces-lead">Tester la simulation de transmission</a></p></div></section>
+<footer><div class="wrap">Legae — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
+</body>
+</html>

@@ -33,6 +33,38 @@
 <li>Versements massifs tardifs après 70 ans, fiscalité moins favorable.</li>
 </ul>
 <div class="note">L'assurance-vie ne remplace pas la donation : elle la complète. Les scénarios utiles combinent souvent les deux.</div>
+
+<h2>Calculer la fiscalité de votre assurance-vie</h2>
+<p>Saisissez le capital et le nombre de bénéficiaires, puis indiquez si les primes ont été versées avant ou après les 70 ans du souscripteur :</p>
+<p><label>Capital (€) <input type="number" id="av-capital" value="200000" min="0"></label> &nbsp; <label>Bénéficiaires <input type="number" id="av-benef" value="2" min="1" max="10" step="1"></label></p>
+<p><label><input type="radio" name="av-age" value="avant" checked> Primes versées avant 70 ans</label> &nbsp; <label><input type="radio" name="av-age" value="apres"> Primes versées après 70 ans</label></p>
+<p><button class="cta" onclick="calculerAV()">Calculer</button></p>
+<p id="av-resultat" style="font-weight:600;"></p>
+<p id="av-detail"></p>
+<script>
+function calculerAV(){
+  var cap = parseFloat(document.getElementById('av-capital').value) || 0;
+  var nb = parseInt(document.getElementById('av-benef').value,10) || 1;
+  var apres = document.querySelector('input[name="av-age"]:checked').value === 'apres';
+  var out = document.getElementById('av-resultat');
+  var det = document.getElementById('av-detail');
+  if (cap <= 0) { out.textContent = 'Saisissez un capital.'; det.textContent=''; return; }
+  var txt = '', dettxt = '';
+  if (!apres) {
+    var part = cap / nb;
+    var taxable = Math.max(0, part - 152500);
+    var t = taxable > 700000 ? (taxable - 700000) * 0.3125 + 700000 * 0.20 : taxable * 0.20;
+    var total = t * nb;
+    out.textContent = total > 0 ? 'Prélèvement estimé : ' + Math.round(total).toLocaleString('fr-FR') + ' € sur ' + Math.round(cap).toLocaleString('fr-FR') + ' € transmis.' : 'Zéro prélèvement : chaque bénéficiaire reste sous l’abattement de 152 500 €.';
+    dettxt = 'Part par bénéficiaire : ' + Math.round(part).toLocaleString('fr-FR') + ' €. Abattement de 152 500 € par bénéficiaire (art. 990 I CGI), puis 20 % jusqu’à 700 000 € et 31,25 % au-delà.';
+  } else {
+    var taxable2 = Math.max(0, cap - 30500);
+    out.textContent = 'Primes après 70 ans : abattement global de 30 500 €, solde de ' + Math.round(taxable2).toLocaleString('fr-FR') + ' € soumis aux droits de succession selon le lien de parenté. Les gains restent exonérés.';
+    dettxt = 'Abattement global de 30 500 € (art. 990 I CGI), partagé entre tous les bénéficiaires. Les gains acquis au jour du décès sont exonérés pour le bénéficiaire.';
+  }
+  det.textContent = dettxt + ' Estimation indicative, barème 2026.';
+}
+</script>
 <h2>Aller plus loin</h2><ul><li><a href="../droits-de-succession/">Le barème des droits de succession</a></li><li><a href="../preparer-transmission-parents/">Préparer la conversation avec vos parents</a></li><li><a href="../abattement-donation/">L'abattement de donation 100 000 €</a></li><li><a href="../">Simuler succession + assurance-vie ensemble</a></li></ul>
 </div></section><section><div class="wrap"><p><a class="cta" href="../#acces-lead">Tester la simulation de transmission</a></p></div></section>
 <footer><div class="wrap"><a href="../">TransmettreClair</a> — Estimations indicatives, barème 2026. Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a></div></footer>
