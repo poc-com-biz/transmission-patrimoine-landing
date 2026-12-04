@@ -56,6 +56,16 @@ function droitsEnfant(p){
 function droitsFrere(p){
   return Math.min(p, 24430) * 0.35 + Math.max(0, p - 24430) * 0.45;
 }
+function emoluments(v){
+  var tr = [[6100,0.04837],[15250,0.02009],[52490,0.01043],[Infinity,0.00725]];
+  var e = 0, prev = 0;
+  for (var i = 0; i < tr.length; i++) {
+    if (v <= prev) break;
+    e += (Math.min(v, tr[i][0]) - prev) * tr[i][1];
+    prev = tr[i][0];
+  }
+  return e;
+}
 function lier(){
   var res = document.getElementById('sim-resultat');
   var lien = document.getElementById('sim-lien').value;
@@ -74,6 +84,9 @@ function lier(){
       out = '<strong>Droits estim\u00e9s : ' + fmt(d) + '</strong><br>Part taxable par parent : ' + fmt(taxable) + ' (montant par parent ' + fmt(part) + ' moins abattement de 100 000 \u20AC).';
     }
     out += '<br><small>Bar\u00e8me progressif 2026 de 5 \u00e0 45 %, hors r\u00e9duction li\u00e9e \u00e0 l\u2019\u00e2ge et hors frais de notaire. L\u2019abattement se renouvelle tous les <a href="../delai-entre-deux-donations/">15 ans entre deux donations</a>.</small>';
+    if (m >= 50000) {
+      out += '<br><em>Si la donation porte sur un bien immobilier de ce montant : ajoutez environ ' + fmt(emoluments(m) * 1.20) + ' TTC d'émoluments du notaire (barème art. A444-67) et ' + fmt(m * 0.001 + 25) + ' de contribution de sécurité immobilière (0,10 % + 25 €).</em>';
+    }
     res.innerHTML = out;
   } else {
     var t2 = Math.max(0, m - 15932);
@@ -96,8 +109,20 @@ lier();
 
 <h2>3. Exemple chiffré complet</h2>
 <p>Couple avec un enfant. Donation de 300 000 € (150 000 € par parent) : chaque part taxable est de 50 000 €, droits selon les premières tranches, environ 8 000 € au total avant réductions éventuelles. La même somme transmise en succession après épuisement de l'abattement coûterait nettement plus. Réductions de droits : donation en pleine propriété moins de 65 ans = 50 %, entre 65 et 70 ans = 30 %, après 70 ans = 0 (barème en vigueur). Détail au jour J auprès du notaire.</p>
-<h2>Cas particulier : la donation entre frère et sœur</h2>
-<p>L'abattement tombe à 15 932 € et les taux montent à 35 % puis 45 %. Simuler une donation entre siblings avant de la faire est encore plus décisif que pour une donation parent-enfant.</p>
+<h2>Exemples chiffrés par lien de parenté</h2>
+<ul>
+<li><strong>Parent vers enfant</strong> : 200 000 € par un couple à un enfant = zéro droit (chaque parent sous l'abattement de 100 000 €). 500 000 € par un couple = 38 194 € de droits.</li>
+<li><strong>Frère ou sœur</strong> : 50 000 € = 12 887 € de droits (abattement 15 932 €, puis 35/45 %). Détail et calculateur : <a href="../donation-frere-soeur/">donation à un frère ou une sœur</a>.</li>
+<li><strong>Bien immobilier</strong> : 300 000 € à un enfant = 38 194 € de droits + environ 4 000 € de frais de notaire + 325 € de CSI. Détail : <a href="../donation-bien-immobilier/">donation d'un bien immobilier</a>.</li>
+<li><strong>Neveu ou nièce</strong> : 100 000 € = 50 618 € de droits (abattement 7 967 €, taux 55 %).</li>
+</ul>
+<h2>Cas particuliers avec page dédiée</h2>
+<ul>
+<li><a href="../donation-frere-soeur/">Donation à un frère ou une sœur</a> : abattement de 15 932 €, barème 35/45 %, conditions à vérifier.</li>
+<li><a href="../donation-bien-immobilier/">Donation d'un bien immobilier</a> : droits + émoluments du notaire + CSI, coût complet calculé.</li>
+<li><a href="../donation-partage/">Donation-partage</a> : répartir entre tous les enfants du vivant des parents, clause d'empolement.</li>
+<li><a href="../donation-usufruit/">Donation avec réserve d'usufruit</a> : ne transmettre que la nue-propriété, selon le barème de l'article 669.</li>
+</ul>
 <h2>Les paramètres qui changent le résultat</h2>
 <ul>
 <li>Nombre d'enfants : les abattements se multiplient par enfant.</li>

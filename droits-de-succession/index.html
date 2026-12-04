@@ -41,6 +41,29 @@
 <li>Les petits-enfants bénéficient d'un abattement propre de 31 865 euros, et les dons familiaux de somme d'argent jusqu'à 31 865 euros sous conditions d'âge et de revenu.</li>
 <li>L'assurance-vie suit un régime fiscal distinct, hors succession pour la part hors Indivision, avec un abattement de 152 500 euros par bénéficiaire.</li>
 </ul>
+<h2 id="simulateur">Calculer vos droits de succession</h2>
+<p><label>Patrimoine net à transmettre (€) <input type="number" id="dsc-montant" value="400000" min="0" style="padding:8px"></label> &nbsp; <label>Nombre d'enfants <input type="number" id="dsc-enfants" value="2" min="1" max="10" step="1" style="padding:8px"></label></p>
+<p><button class="cta" onclick="calculerDSC()">Calculer</button></p>
+<p id="dsc-resultat" style="font-weight:600;"></p>
+<p id="dsc-detail"></p>
+<script>
+function calculerDSC(){
+  var m = parseFloat(document.getElementById('dsc-montant').value) || 0;
+  var n = parseInt(document.getElementById('dsc-enfants').value,10) || 1;
+  var out = document.getElementById('dsc-resultat');
+  var det = document.getElementById('dsc-detail');
+  if (m <= 0) { out.textContent = 'Saisissez un montant.'; det.textContent=''; return; }
+  var part = m / n;
+  var t = Math.max(0, part - 100000);
+  var tr = [[8072,0.05,0],[12109,0.10,403.5],[15932,0.15,1008],[552324,0.20,1806],[902838,0.30,57093],[1805677,0.40,147722],[Infinity,0.45,238048]];
+  var d = 0;
+  for (var i=0;i<tr.length;i++){ if (t<=tr[i][0]){ d = t*tr[i][1]-tr[i][2]; break; } }
+  d = Math.max(0,d);
+  var total = d * n;
+  out.textContent = total > 0 ? ('Droits estimés : ' + Math.round(total).toLocaleString('fr-FR') + ' € pour la fratrie.') : 'Zéro droit : chaque enfant reste sous l'abattement de 100 000 €.';
+  det.textContent = 'Part par enfant : ' + Math.round(part).toLocaleString('fr-FR') + ' €, abattement de 100 000 €, part taxable ' + Math.round(t).toLocaleString('fr-FR') + ' €, barème ligne directe 5 à 45 % (art. 777 CGI). Le conjoint survivant est exonéré. Estimation indicative, barème 2026.';
+}
+</script>
 <div class="links">
 <a href="../droits-de-succession/"><b>Calcul des droits de succession</b><span>Barème 2026, abattements et exemples chiffrés.</span></a>
 <a href="../donation-ou-succession/"><b>Donation ou succession : que choisir ?</b><span>Comparaison des deux voies et de leur fiscalité.</span></a>
