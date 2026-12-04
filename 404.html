@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable - Legae</title>
+<meta name="description" content="Cette page n'existe pas ou plus. Retrouvez les simulateurs et guides Legae sur les donations, successions et la transmission du patrimoine.">
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="/style.css">
+<link rel="canonical" href="https://legae.fr/404.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand">Legae</div>
+<div><a href="/">Accueil</a></div>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<h1>Cette page n'existe pas (ou plus)</h1>
+<p class="sub" id="suggestion">Voici les pages les plus utiles de Legae :</p>
+<a class="cta" href="/#acces-lead">Simuler ma transmission</a>
+</div></section>
+<section><div class="wrap">
+<div id="redirection-automatique" style="display:none;font-weight:600;"></div>
+<h2>Simulateurs et calculs</h2>
+<ul>
+<li><a href="/simulation-donation/">Simuler une donation (droits et frais)</a></li>
+<li><a href="/simulateur-droits-succession/">Simuler des droits de succession</a></li>
+<li><a href="/bareme-droits-succession/">Barème des droits de succession 2026</a></li>
+<li><a href="/delai-entre-deux-donations/">Délai entre deux donations : la règle des 15 ans</a></li>
+</ul>
+<h2>Comprendre la transmission</h2>
+<ul>
+<li><a href="/droits-de-succession/">Droits de succession</a></li>
+<li><a href="/donation-ou-succession/">Donation ou succession</a></li>
+<li><a href="/abattement-donation/">Abattement de donation de 100 000 €</a></li>
+<li><a href="/assurance-vie-succession/">Assurance-vie et succession</a></li>
+<li><a href="/avance-sur-heritage/">Avance sur héritage</a></li>
+<li><a href="/preparer-transmission-parents/">Préparer la transmission avec ses parents</a></li>
+</ul>
+<h2>Le bilan patrimonial Legae</h2>
+<ul>
+<li><a href="/bilan-patrimonial/">Bilan patrimonial</a></li>
+<li><a href="/cout-bilan-patrimonial/">Coût d'un bilan patrimonial</a></li>
+<li><a href="/bilan-patrimonial-gratuit/">Bilan patrimonial gratuit : les options</a></li>
+<li><a href="/conseil-patrimonial-independant/">Conseil patrimonial indépendant</a></li>
+</ul>
+<p><a href="/">Revenir à l'accueil</a></p>
+</div></section>
+<footer><div class="wrap">Legae — Ne constitue ni un conseil juridique ni un conseil fiscal. <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></div></footer>
+<script>
+(function(){
+  var alias = {
+    'droit-de-succession':'droits-de-succession','succession':'droits-de-succession',
+    'donation':'donation-ou-succession','donations':'donation-ou-succession',
+    'simulateur-donation':'simulation-donation','simulation-donations':'simulation-donation',
+    'simulateur':'simulation-donation','simulator':'simulation-donation',
+    'bareme-succession':'bareme-droits-succession','bareme-droits-de-succession':'bareme-droits-succession',
+    'bareme-droits-succession-2026':'bareme-droits-succession',
+    'delai-donation':'delai-entre-deux-donations','delai-entre-2-donations':'delai-entre-deux-donations',
+    'delai-entre-deux-donation':'delai-entre-deux-donations',
+    'abattement':'abattement-donation','abattement-succession':'abattement-donation',
+    'assurance-vie':'assurance-vie-succession','assurancevie':'assurance-vie-succession',
+    'avance-sur-heritages':'avance-sur-heritage','avance-heritage':'avance-sur-heritage',
+    'cout-bilan':'cout-bilan-patrimonial','tarif-bilan-patrimonial':'cout-bilan-patrimonial',
+    'bilan-patrimonial-gratuits':'bilan-patrimonial-gratuit','bilan-gratuit':'bilan-patrimonial-gratuit',
+    'preparer-transmission':'preparer-transmission-parents','transmission-parents':'preparer-transmission-parents',
+    'mentions-legale':'mentions-legales','mentions':'mentions-legales','legal':'mentions-legales',
+    'confidentialite-politique':'confidentialite','privacy':'confidentialite','contact':'/'
+  };
+  var p = window.location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.(html?|php|aspx?)$/,'');
+  var parts = p.split('/');
+  var slug = parts[parts.length-1];
+  if (slug && alias[slug]) {
+    var dest = '/' + alias[slug] + '/';
+    var msg = document.getElementById('redirection-automatique');
+    msg.style.display = 'block';
+    msg.textContent = 'Redirection vers la bonne page...';
+    document.getElementById('suggestion').textContent = 'Vous allez être redirigé vers ' + dest;
+    window.setTimeout(function(){ window.location.replace(dest); }, 800);
+  } else if (p === '404' || p === 'notfound' || p === 'page-introuvable') {
+    window.location.replace('/');
+  }
+})();
+</script>
+</body>
+</html>
