@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  # relance manuelle 29/12 (run 6h UTC du jour non publie)
 
 jobs:
   rapport:
